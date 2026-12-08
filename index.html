@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конвертер валют</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <span class="eyebrow">КОНВЕРТЕР ВАЛЮТ</span>
+      <h1>Обмен валют</h1>
+      <p class="subtitle">Быстро сравнивайте курсы и конвертируйте суммы</p>
+    </header>
+
+    <section class="card" aria-label="Конвертер валют">
+      <label for="amount">У меня есть</label>
+      <div class="currency-row">
+        <div class="currency-picker">
+          <div class="currency-choice">
+            <img id="fromFlag" class="flag" alt="">
+            <select id="from" aria-label="Исходная валюта"></select>
+          </div>
+          <input class="search" id="fromSearch" type="search" placeholder="⌕ Найти валюту" autocomplete="off">
+        </div>
+        <input id="amount" class="amount" type="number" min="0" value="1000" aria-label="Сумма">
+      </div>
+
+      <button id="swap" type="button" aria-label="Поменять валюты местами">⇅</button>
+
+      <label for="result">Получится</label>
+      <div class="currency-row">
+        <div class="currency-picker">
+          <div class="currency-choice">
+            <img id="toFlag" class="flag" alt="">
+            <select id="to" aria-label="Целевая валюта"></select>
+          </div>
+          <input class="search" id="toSearch" type="search" placeholder="⌕ Найти валюту" autocomplete="off">
+        </div>
+        <input id="result" class="amount result" readonly aria-label="Результат">
+      </div>
+    </section>
+
+    <section class="rate-card">
+      <div>
+        <span class="rate-label">ТЕКУЩИЙ КУРС</span>
+        <p id="rate">Загружаем курсы…</p>
+      </div>
+      <span class="rate-icon">↗</span>
+    </section>
+    <p id="updated" class="updated"></p>
+    <footer>Курсы предоставлены <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
